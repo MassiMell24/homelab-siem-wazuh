@@ -18,10 +18,6 @@ nmap -sV 192.168.56.20
 
 Le port 22 (SSH) est ouvert. C'est la surface d'attaque.
 
-> _[Insérer capture : résultat nmap montrant le port 22 ouvert]_
-
----
-
 ## 2. Attaque par force brute
 
 Préparation d'une liste de mots de passe (plusieurs mauvais + le bon, pour simuler un brute force réussi) :
