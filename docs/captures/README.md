@@ -14,13 +14,3 @@ Référencées dans `../scenario-1-bruteforce-ssh.md`.
 | `07-active-response-log.png` | `active-responses.log` : commandes `add` puis `delete` horodatées | Rendu terminal (données réelles) |
 
 Les images « rendu terminal » reconstituent proprement les sorties réelles produites pendant le lab. Les deux captures du dashboard sont des copies d'écran réelles.
-
-## À ajouter toi-même (facultatif)
-
-| Fichier | Écran |
-|---|---|
-| `01-nmap.png` | `nmap -sV 192.168.56.20` (port 22 ouvert) — à capturer, cette sortie n'a pas été conservée |
-
-## Remarque
-
-Les IP sont des adresses privées de lab (`192.168.56.x`), elles ne révèlent rien de sensible et montrent que tu sais lire une alerte complète de bout en bout.
