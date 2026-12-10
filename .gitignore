@@ -1,0 +1,9 @@
+# Fichiers temporaires et sensibles
+passwords.txt
+*.tar
+wazuh-install-files/
+*.log
+
+# Système
+.DS_Store
+Thumbs.db

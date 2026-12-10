@@ -1,0 +1,26 @@
+<!-- ============================================================= -->
+<!-- Règles personnalisées du homelab SIEM                         -->
+<!-- Emplacement sur le serveur : /var/ossec/etc/rules/            -->
+<!-- ============================================================= -->
+
+<group name="local,syslog,sshd,">
+
+  <!--
+    Scénario 1 : détection d'un brute force SSH.
+    Le ruleset Wazuh par défaut plafonne cette détection au niveau 10.
+    Cette règle l'escalade au niveau 12 pour déclencher :
+      - une notification critique
+      - la réponse active (blocage iptables de l'IP source)
+    Déclenchement : 5 échecs d'authentification SSH (SID 5760)
+    depuis la même IP source en 120 secondes.
+  -->
+  <rule id="100010" level="12" frequency="5" timeframe="120">
+    <if_matched_sid>5760</if_matched_sid>
+    <same_source_ip />
+    <description>SSH Brute Force: multiples échecs d'authentification depuis la même IP</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+  </rule>
+
+</group>

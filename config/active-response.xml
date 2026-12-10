@@ -1,0 +1,19 @@
+<!-- ============================================================= -->
+<!-- Extrait de configuration de la réponse active                 -->
+<!-- À placer dans /var/ossec/etc/ossec.conf sur le serveur,       -->
+<!-- à l'intérieur de la balise <ossec_config>.                    -->
+<!-- ============================================================= -->
+
+<!--
+  Quand la règle 100010 (brute force SSH, niveau 12) se déclenche,
+  Wazuh exécute la commande firewall-drop sur l'agent où l'alerte
+  a été générée (location=local). L'IP source est bloquée via
+  iptables pendant 120 secondes (timeout), puis débloquée
+  automatiquement.
+-->
+<active-response>
+  <command>firewall-drop</command>
+  <location>local</location>
+  <rules_id>100010</rules_id>
+  <timeout>120</timeout>
+</active-response>
